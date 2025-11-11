@@ -34,11 +34,22 @@ bot.on("message", async function (msg) {
                 ]
             }
         })
-    } else if (data == "Info") {
-        bot.answerCallbackQuery(query.id, { text: "Infoo!" })
-        bot.sendMessage(chatId, "Bu yerda BMW haqida ma'lumot olasiz");
-    }else if(data == "Price"){
-        bot.answerCallbackQuery(query.id, { text: "Price!!" })
-        bot.sendMessage(chatId, "Bu yerda BMW haqida ma'lumot olasiz");
+    }else if (text == "Moshinalar🚖") {
+    const kutingXabari = await bot.sendMessage(chatId, "Iltimos kuting...");
+      
+        setTimeout(function () {
+      bot.deleteMessage(chatId, kutingXabari.message_id);
+      bot.sendMessage(chatId, cars, {
+        caption: "Bu yerda bizning mashinalar...",
+        reply_markup: {
+          keyboard: [
+            [{ text: "BMW" }, { text: "Mers" }],
+            [{ text: "Malibu" }, { text: "Gentra" }],
+            [{ text: "Orqaga qaytish⏮️" }],
+          ],
+        },
+      });
+    }, 1000);
+
     }
 });
